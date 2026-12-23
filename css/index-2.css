@@ -1,0 +1,103 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #112f40;
+  --teal: #00776f;
+  --body: #354d5c;
+  --line: #dce8e8;
+  --mint: #e1f6f2;
+  --header: 80px;
+  scroll-padding-top: var(--header);
+}
+body { margin: 0; color: var(--body); font: 17px/1.75 "Segoe UI", "Microsoft YaHei", sans-serif }
+ul, ol, p, h1, h2, h3 { list-style: none; padding: 0; margin: 0 }
+a { color: var(--teal); text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px }
+button, input, select { font: inherit; color: var(--ink) }
+button, select { cursor: pointer }
+.bar, .hero, .part, footer { width: min(1120px, 88%); margin: auto }
+header { position: sticky; top: 0; z-index: 5; background: white; border-bottom: 1px solid var(--line) }
+.bar, nav, .language, .email, .profiles, .profiles a { display: flex; align-items: center }
+.bar { height: var(--header); font-size: 15px; gap: 3% }
+.brand { margin-right: auto }
+.brand img { width: 179px; display: block; margin: 0 -16px -9px }
+nav { gap: clamp(16px, 2vw, 32px); height: 100% }
+.bar a, .profiles a { color: var(--ink); white-space: nowrap }
+nav a { position: relative; display: grid; align-items: center; height: 100% }
+.bar a:hover, nav [aria-current], .profiles a:hover { color: var(--teal); text-decoration: none }
+nav [aria-current]::after { content: ""; position: absolute; bottom: 0; width: 100%; height: 3px; background: var(--teal) }
+.language { gap: 7px; border-left: 1px solid var(--line); padding-left: 2.5% }
+.language svg, .email svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.7 }
+button { display: none; background: none; border: 0; font-size: 24px }
+#overviewC { overflow: hidden; background: linear-gradient(108deg, #f6fbfc 10%, var(--mint)) }
+.hero { display: grid; grid-template-columns: 58% 42%; align-items: center; padding: 76px 0 }
+.bio { position: relative; z-index: 1 }
+h1, h2, h3, strong { color: var(--ink) }
+h1 { font: 700 clamp(54px, 5.6vw, 80px)/1.1 Arial, sans-serif; letter-spacing: -.055em; margin-bottom: 15px }
+h1 small { font: 500 .37em "Microsoft YaHei", sans-serif; letter-spacing: .03em; color: var(--body); margin-left: 6px }
+.role { font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; color: var(--teal); margin-bottom: 12px }
+.email { width: fit-content; margin: 28px 0 22px; gap: 10px; background: var(--teal); color: white; padding: 10px 19px; border-radius: 9px; font-size: 16px }
+.email:hover { background: var(--ink); text-decoration: none }
+.profiles { gap: 25px; font-size: 15px; flex-wrap: wrap }
+.profiles a { gap: 7px }
+.profiles img { width: 20px; height: 20px; object-fit: contain }
+.portrait { display: grid; place-items: center; position: relative }
+.portrait img {
+  aspect-ratio: 1; position: relative; width: min(320px, 27vw); border-radius: 50%;
+  border: 8px solid white; box-shadow: 0 15px 42px #112f401a;
+}
+.plot { position: absolute; width: 200%; color: #24a69d; fill: currentColor; mask-image: linear-gradient(90deg, transparent 3%, black 32%, black 92%, transparent) }
+.part { padding: 62px 0; display: grid; grid-template-columns: 26% minmax(0,1fr); row-gap: 18px; overflow-wrap: anywhere }
+.part + .part, footer { border-top: 1px solid var(--line) }
+.part > :not(h2) { grid-column: 2 }
+h2 { font-size: 32px; line-height: 1.25; letter-spacing: -.035em; height: fit-content; position: sticky; top: 110px }
+h2::after { content: ""; display: block; width: 42px; height: 4px; background: var(--teal); margin-top: 16px; border-radius: 4px }
+h3 { margin-bottom: 10px }
+p + h3 { margin-top: 26px }
+.people + .people { margin-top: 10px }
+.final { background: var(--mint); padding: 20px 24px; border-radius: 10px }
+.filters { display: flex; gap: 12px; margin-bottom: 22px }
+input, select { background: white; border: 1px solid #b4cacc; border-radius: 8px; padding: 9px 13px; font-size: 16px }
+input { flex: 1; min-width: 0 }
+.citations { font-size: 16px }
+.part li { padding: 19px 0; border-bottom: 1px solid var(--line) }
+.part li:last-child { border: none; padding-bottom: 0 }
+.part li:first-child { padding-top: 0 }
+.citations a { display: block; width: fit-content; margin-top: 6px; font-size: 14px }
+time { color: var(--teal); margin-right: 16px; font-variant-numeric: tabular-nums }
+.eduEle, .eduTeacher { display: inline; margin-right: 12px }
+.education div { margin-top: 4px }
+footer { padding: 30px 0; text-align: right }
+@media (max-width: 1199px) {
+  :root { --header: 68px }
+  button { display: block }
+  nav { display: none; position: absolute; top: 100%; inset-inline: 0; height: auto; background: white; padding: 12px 6%; box-shadow: 0 15px 25px #112f4015; max-height: 75vh; overflow: auto }
+  nav.open { display: block }
+  nav a { height: 46px }
+  nav [aria-current]::after { display: none }
+  h2 { font-size: 26px }
+  .profiles { gap: 15px }
+}
+@media (max-width: 800px) {
+  body { font-size: 16px }
+  .hero { display: flex; flex-direction: column-reverse; padding: 32px 0 38px; text-align: center; gap: 22px }
+  .portrait { width: 100% }
+  .portrait img { width: 160px; border-width: 5px }
+  .plot { width: 540px }
+  h1 { font-size: 46px; margin-bottom: 10px }
+  .role { font-size: 18px; line-height: 1.4 }
+  .email { margin: 20px auto; font-size: 14px; padding: 10px 13px }
+  .profiles { justify-content: center; font-size: 13px; gap: 12px }
+  .profiles a { gap: 4px }
+  .profiles img { width: 16px; height: 16px }
+  .part { display: block; padding: 36px 0 }
+  h2 { position: static; margin-bottom: 24px }
+  h2::after { margin-top: 10px }
+  .part > p + p, .final { margin-top: 15px }
+  .filters { gap: 6px }
+  input, select { padding: 9px 6px }
+  .brand img { width: 152px; margin-left: -13px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color .2s, background-color .2s }
+}

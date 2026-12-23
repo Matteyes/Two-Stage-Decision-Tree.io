@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ximing Xu · PediatriXlab</title>
+  <link rel="stylesheet" href="./css/index-2.css">
+  <script defer src="./js/v2.6.10/vue.min.js"></script>
+  <script defer src="./js/index-2.js"></script>
+  <script defer src="./js/homepage.js"></script>
+</head>
+<body>
+<header id="introNav">
+  <div class="bar">
+    <a href="#overviewC" class="brand"><img src="./img/logo21.png" alt="PediatriXlab"></a>
+    <nav id="sections">
+      <a v-for="nav in navBar" :href="'#'+nav.id+'C'">{{nav.title}}</a>
+    </nav>
+    <a class="language" href="./Chinese-2.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      中文
+    </a>
+    <button type="button" aria-controls="sections" aria-expanded="false" aria-label="Menu">☰</button>
+  </div>
+</header>
+<main>
+  <section id="overviewC">
+    <div class="hero">
+      <div class="bio">
+        <h1>{{name}} <small>徐铣明</small></h1>
+        <p class="role">Associate Professor &amp; Principal Statistician</p>
+        <p v-for="position in positions">{{position.pos}}</p>
+        <a class="email" :href="'mailto:'+email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>{{email}}
+        </a>
+        <div class="profiles">
+          <a :href="scholar"><img :src="scholar_src" alt="">Google Scholar</a>
+          <a :href="researchgate"><img :src="researchgate_src" alt="">ResearchGate</a>
+          <a :href="github"><img :src="github_src" alt="">GitHub</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <svg class="plot" viewBox="0 0 900 480" aria-hidden="true"></svg>
+        <img :src="photo" :alt="name">
+      </div>
+    </div>
+  </section>
+  <section id="educationC" class="part">
+    <h2>{{title}}</h2>
+    <p class="abContent">
+      I am an associate professor and principal statistician at the Big Data Center for Children's Medical Care,
+      <a href="https://www.chcmu.com/"> Children's Hospital of Chongqing Medical University</a>.
+       Previously, I was an assistant professor at <a href="https://stat.nankai.edu.cn/">Nankai University</a>.
+      I received my Ph.D. in Statistics from the University of Toronto in 2012, and I was fortunate to have
+      <a href="https://www.utstat.utoronto.ca/reid/">Prof. Nancy Reid</a>  as my advisor for my thesis. After
+      graduation I became a postdoctoral fellow at Dalhousie University (working with
+      <a href="https://www.mathstat.dal.ca/~field/wiki/doku.php">Prof. Chris Field</a>). Before going to UofT,
+      I got my bachelor's degree from Nankai University and master's degree from University of Ottawa under
+      the supervision of <a href="https://albuquerque.bioinformatics.uottawa.ca/">Prof. David Sankoff</a>.
+    </p>
+    <p class="abContent">
+      At PediatriXlab, our primary focus is to address data-driven challenges in pediatrics through the integration of data analytics
+      and artificial intelligence. The "X" in our name symbolizes both an interdisciplinary approach and a quest into the unknown.
+    </p>
+  </section>
+  <section id="paperC" class="part">
+    <h2>Publications</h2>
+    <div>
+      <div class="filters">
+        <input type="search" aria-label="Search publications" placeholder="Title, author or journal">
+        <select aria-label="Year"><option value="">All years</option></select>
+      </div>
+      <p role="status" hidden>No matching publications. Try another keyword or year.</p>
+      <ol v-for="d in direction" class="citations">
+        <li v-for="paper in d.papers">
+          {{paper.info1}}<strong>{{paper.name}}</strong>{{paper.info2}}<sub v-if="paper.sub">{{paper.sub}}</sub>{{paper.info3}}
+          <a v-if="paper.aname" :href="paper.site">{{paper.aname}}</a> {{paper.append}}
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section id="decisionC" class="part">
+    <h2>{{title}}</h2>
+    <ul>
+      <li v-for="(p, index) in program">
+        <p>
+          <a :href="p.website">{{p.description}}</a>
+        </p>
+      </li>
+    </ul>
+  </section>
+  <section id="peopleC" class="part">
+    <h2>{{title}}</h2>
+    <div><h3>Current Students</h3>
+      <p class="people" v-for="p in current">{{p.person}} </p>
+      <h3>Former Students</h3>
+      <p class="people">Libai Xu (PhD student, graduated: 2020 ), Assistant Professor at
+        <a href="https://web.suda.edu.cn/xlb/"> Soochow University (苏州大学) </a>
+      </p>
+      <p class="people">Xueli Xu (PhD student, graduated: 2021), Postdoctoral fellow at
+        <a href="https://jiewwwang.github.io/lab/people.html#Postdoc"> Guangzhou Institute of Biomedicine and Health (GIBH), Chinese Academy of Sciences </a>
+      </p>
+      <p class="people">Siyu Chen (Master student, graduated: 2019), PhD student at the Nuffield Department of Medicine, University of Oxford. </p>
+      <p class="people">Wanfeng Liang (PhD student at Nankai), now a fifth-year PhD student in Statistics at Nankai University</p>
+      <p class="people">Zhenyu Yang (PhD student at Nankai), now a fourth-year PhD student in Statistics at Nankai University</p>
+      <p class="people">Songhua Hu (PhD student at Nankai), now a third-year PhD student in Statistics at Nankai University </p>
+      <p class="people">
+        <a href="https://www.cuiyingbeicheng.org/">Ying Cui </a>
+        (Undergraduate RA, graduated: 2017 ), PhD student in the Department of Biostatistics and Bioinformatics at Emory University
+      </p>
+      <p class="people">
+        <a href="https://statcyk.github.io/">Yongkai Chen</a>
+         (Undergraduate RA, graduated: 2019 ), PhD student in the Department of Statistics at University of Georgia
+      </p>
+      <p class="people">Yu Lu (Undergraduate RA, graduated: 2020 ), PhD student in Biostatistics at Johns Hopkins University</p>
+      <p class="people">Zhongming Xie (Undergraduate RA, graduated: 2022), M.S. in Biostatistics at University of California, Berkeley</p>
+    </div><p class="final">
+      If you are interested in what I am doing and looking for a research internship, please feel free to contact me at ximing@hospital.cqmu.edu.cn.
+    </p>
+  </section>
+  <section id="consultingC" class="part">
+    <h2>{{title}}</h2>
+    <p class="text_just">
+      At the Children’s Hospital of Chongqing Medical University (CHCMU), I provide consulting services to clinical researchers on study
+      design and statistical methodology, as well as R programming workshops. Prior to joining CHCMU, I founded the Nankai Data Analytics
+       and Consulting Service (<a href="https://nkdacs.com">NKDACS</a>)
+    </p>
+  </section>
+  <section id="miscellaneousC" class="part">
+    <h2>{{title}}</h2>
+    <ul class="resources">
+        <li v-for="(paper, index) in papers">
+          {{paper.info1}}
+          <strong v-if="paper.website1">
+            <span v-if="paper.info1">(</span>
+            <a :href="paper.website1"> {{paper.info2}} </a>
+            <span v-if="paper.info1">)</span>
+          </strong>
+          {{paper.info3}}
+          <strong v-if="paper.website2">
+            <a :href="paper.website2"> {{paper.info4}} </a>.
+          </strong>
+        </li>
+      </ul>
+  </section>
+</main>
+<footer><a href="#overviewC">Back to top ↑</a></footer>
+</body>
+</html>
