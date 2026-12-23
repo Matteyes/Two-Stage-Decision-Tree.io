@@ -162,6 +162,38 @@ var paper = new Vue({
 				name:'1. 统计学理论',
 				papers:[
 					{
+						info1:"Wei, Q., Xiao, L., Zhang, X., Wei, H., Wang, R., Ou, S., Zhang, C., Huo, H., Peng, Y., Liu, L., Song, P., Hua, Z., ",
+						name: "Xu, X.",
+						info2: " (2026). Real-World Use and Expert-Guided Optimization of a Large Language Model–Based Pediatric Health Assistant: Retrospective Observational Study. Journal of Medical Internet Research 28, e105346."
+					},{
+						info1:"Wei, Q., Zhang, D., Qu, L., ",
+						name: "Xu, X.",
+						info2: " (2026). Attitudes of physicians towards large language models in healthcare: insights from a stratified random survey in China. BMC Medical Informatics and Decision Making.",
+						aname: "DOI: 10.1186/s12911-026-03941-z",
+						site: "https://doi.org/10.1186/s12911-026-03941-z"
+					},{
+						info1:"Wang, K., Wei, Q., Wu, Y., Zhang, Q., Dai, Y., Wei, H., Liu, X., Wang, L., Zhang, L., Hao, Y., Yang, B., Jia, F., Yi, M., Li, F., Zhang, Y., Chen, L., Cheng, Q., Ding, Y., Yang, T., Chen, J., Song, P., Wang, C., ",
+						name: "Xu, X.,",
+						info2: "Li, T. (2026). Fine-tuned large language models for early identification of autism spectrum disorder: a multicenter study in China. Child and Adolescent Psychiatry and Mental Health.",
+						aname: "DOI: 10.1186/s13034-026-01184-4",
+						site: "https://doi.org/10.1186/s13034-026-01184-4"
+					},{
+						info1:"Cai, P., Huang, G., ",
+						name: "Xu, X.",
+						info2: " (2026). Benchmarking time series foundation models for multi-country infectious disease forecasting: a retrospective evaluation across over 70 diseases. BMC Public Health.",
+						aname: "DOI: 10.1186/s12889-026-29918-1",
+						site: "https://doi.org/10.1186/s12889-026-29918-1"
+					},{
+						info1:"Ding, Z., Zhang, Z., Dou, Y., Jia, Y., An, Y., Tang, X., Kanegane, H., ",
+						name: "Xu, X.,",
+						info2: "Zhao, X., Yang, X. (2026). Differential efficacy and safety of ruxolitinib in primary versus secondary hemophagocytic lymphohistiocytosis: a systematic review and meta-analysis. Annals of Hematology.",
+						aname: "DOI: 10.1007/s00277-026-07274-9",
+						site: "https://doi.org/10.1007/s00277-026-07274-9"
+					},{
+						info1:"Wang, K., Wei, Q., Yang, T., Jia, F., Hao, Y., Li, J., Chen, J., Li, T., Chen, H., ",
+						name: "Xu, X.",
+						info2: " (2026). Latent Profile Analysis of Sleep Patterns in Children With Autism Spectrum Disorder. Pediatric Discovery 4(1), e70030."
+					},{
 						info1:"Zhang, Y., Chen, J., Li, Y., Zhang, L., Chen, Y., Wang, J., ",
 						name: "Xu, X.",
 						info2: ", Luo, X., Wang, H. (2025). Trajectories of childhood atopic dermatitis and their association with attention-deficit hyperactivity disorder. Pediatric Allergy and Immunology 36(11), e70249."
