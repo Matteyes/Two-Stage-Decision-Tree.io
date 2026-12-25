@@ -1,93 +1,97 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>徐铣明 · PediatriXlab</title>
-  <link rel="stylesheet" href="./css/index-2.css">
-  <script defer src="./js/v2.6.10/vue.min.js"></script>
-  <script defer src="./js/Chinese-2.js"></script>
-  <script defer src="./js/homepage.js"></script>
-</head>
-<body>
-<header id="introNav">
-  <div class="bar">
-    <a href="#overviewC" class="brand"><img src="./img/logo21.png" alt="PediatriXlab"></a>
-    <nav id="sections">
-      <a v-for="nav in navBar" :href="'#'+nav.id+'C'">{{nav.title}}</a>
-    </nav>
-    <a class="language" href="./index-2.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
-      English
-    </a>
-    <button type="button" aria-controls="sections" aria-expanded="false" aria-label="菜单">☰</button>
-  </div>
-</header>
-<main>
-  <section id="overviewC">
-    <div class="hero">
-      <div class="bio">
-        <h1>{{name}} <small>Ximing Xu</small></h1>
-        <p class="role">重庆医科大学副教授</p>
-        <p v-for="position in positions.slice(1)">{{position.pos}}</p>
-        <a class="email" :href="'mailto:'+email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>{{email}}
-        </a>
-        <div class="profiles">
-          <a :href="scholar"><img :src="scholar_src" alt="">Google Scholar</a>
-          <a :href="researchgate"><img :src="researchgate_src" alt="">ResearchGate</a>
-          <a :href="github"><img :src="github_src" alt="">GitHub</a>
-        </div>
-      </div>
-      <div class="portrait">
-        <svg class="plot" viewBox="0 0 900 480" aria-hidden="true"></svg>
-        <img :src="photo" :alt="name">
-      </div>
-    </div>
-  </section>
-  <section id="educationC" class="part">
-    <h2>{{title}}</h2>
-    <ul class="edu_wrap">
-      <li v-for="edu in education" class="education">
-        <time>{{edu.time.slice(0,-1)}}</time><b>{{edu.qualification}}</b>
-        <div><p class="eduEle">{{edu.school}} </p>
-          <p v-if="edu.isT" class="eduTeacher">导师：<a :href="edu.website">{{edu.teacher}}</a></p></div>
-      </li>
-    </ul>
-  </section>
-  <section id="workC" class="part">
-    <h2>{{title}}</h2>
-    <ul class="edu_wrap">
-      <li v-for="job in work">
-        <time>{{job.time.slice(0,-1)}}</time>
-        <div><p class="eduEle">{{job.pos}} </p>
-          <p v-if="job.isT" class="eduTeacher">导师：<a :href="job.website">{{job.teacher}}</a></p></div>
-      </li>
-    </ul>
-  </section>
-  <section id="researchC" class="part">
-    <h2>{{title}}</h2>
-    <ul class="edu_wrap">
-      <li v-for="d in direction">{{d.research}}</li>
-    </ul>
-  </section>
-  <section id="paperC" class="part">
-    <h2>发表论文</h2>
-    <div>
-      <div class="filters">
-        <input type="search" aria-label="检索论文" placeholder="标题、作者或期刊">
-        <select aria-label="年份"><option value="">全部年份</option></select>
-      </div>
-      <p role="status" hidden>没有匹配的论文，请更换关键词或年份。</p>
-      <ol v-for="d in direction" class="citations">
-        <li v-for="paper in d.papers">
-          {{paper.info1}}<strong>{{paper.name}}</strong>{{paper.info2}}<sub v-if="paper.sub">{{paper.sub}}</sub>{{paper.info3}}
-          <a v-if="paper.aname" :href="paper.site">{{paper.aname}}</a> {{paper.append}}
-        </li>
-      </ol>
-    </div>
-  </section>
-</main>
-<footer><a href="#overviewC">返回顶部 ↑</a></footer>
-</body>
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Ximing Xu's Homepage</title>
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="format-detection" content="telephone=yes" />
+		<meta name="msapplication-tap-highlight" content="no" />
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1">
+		<link rel="stylesheet" type="text/css" href="./css/index-2.css" />
+		<script src="./js/jquery-3.6.0.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="js/v3.2.8/vue.global.prod.js" type="text/javascript" charset="utf-8"></script>
+		<script src="./js/v2.6.10/vue.min.js" type="text/javascript" charset="utf-8"></script>
+	</head>
+	<body>
+		<div class="navBt">
+			<img class="navImg" src="./img/nav.png">
+			<div class="navT"><!-- <img class="nav_icon" src="./img/logo1.png"> --></div>
+		</div>
+		<div>
+			
+		</div>
+		<ul id="introNav" class="navList">
+			<p><!-- <img class="title_icon" src="./img/logo21.png"> --></p>
+			<li v-for="nav in navBar" class="navLi" :id="nav.id">{{nav.title}}</li>
+		</ul>
+		<ul id="introContent" class="content">
+			<li id="overviewC" class="part">
+				<img class="pImg" :src="photo">
+				<p class="name">{{name}}</p>
+				<p><img class="logo_img" src="./img/logo21.png"></p>
+				<p v-for="position in positions" class="position">{{position.pos}}</p>
+				<p class="info">邮箱：{{email}}</p>
+				<p class="info">
+					<a :href='github' target="_blank"><img class="a_icon" :src='github_src'></a>
+					<a :href='researchgate' target="_blank"><img class="a_icon" :src='researchgate_src'></a>
+					<a :href='scholar' target="_blank"><img class="a_icon" :src='scholar_src'></a>
+				</p>
+			</li>
+			<li id="educationC" class="part">
+				<p class="title">{{title}}</p>
+				<ul class="edu_wrap">
+					<li v-for="edu in education" class="education">
+						{{edu.qualification}} , {{edu.time}}
+						<p>
+							<p class="eduEle">{{edu.school}} </p>
+							<p v-if="edu.isT" class="eduTeacher">导师：<a :href="edu.website">{{edu.teacher}}</a></p>
+						</p>
+					</li>
+				</ul>
+			</li>
+			<li id="workC" class="part">
+				<p class="title">{{title}}</p>
+				<ul class="edu_wrap">
+					<li v-for="job in work">
+						{{job.time}}
+						<p>
+							<p class="eduEle">{{job.pos}} </p>
+							<p v-if="job.isT" class="eduTeacher">导师：<a :href="job.website">{{job.teacher}}</a></p>
+						</p>
+					</li>
+				</ul>
+			</li>
+			<li id="researchC" class="part">
+				<p class="title">{{title}}</p>
+				<ul class="edu_wrap">
+					<p v-for="d in direction">{{d.research}} </p>
+				</ul>
+			</li>
+			<li id="paperC" class="part">
+				<p class="title">{{title}}</p>
+				<ul>
+					<li v-for="d in direction">
+						<!-- <p>{{d.name}}</p> -->
+						<ul  class="paper_wrap">
+							<li v-for="(paper, index) in d.papers"  class="text-align-justify">
+								<!-- [{{index+2}}] -->
+								{{paper.info1}}
+								<strong v-if="paper.name">{{paper.name}}</strong>
+								{{paper.info2}}<sub v-if="paper.sub">{{paper.sub}}</sub>
+								{{paper.info3}}
+								<strong v-if="paper.aname">
+									<a :href="paper.site"> {{paper.aname}} </a>
+								</strong>
+								{{paper.append}}
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	
+		<script src="./js/Chinese-2.js" type="text/javascript" charset="UTF-8"></script>
+	</body>
 </html>

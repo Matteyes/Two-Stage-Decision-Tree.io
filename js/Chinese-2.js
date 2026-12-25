@@ -147,8 +147,8 @@ var paper = new Vue({
 						site: "https://doi.org/10.1186/s12911-026-03941-z"
 					},{
 						info1:"Wang, K., Wei, Q., Wu, Y., Zhang, Q., Dai, Y., Wei, H., Liu, X., Wang, L., Zhang, L., Hao, Y., Yang, B., Jia, F., Yi, M., Li, F., Zhang, Y., Chen, L., Cheng, Q., Ding, Y., Yang, T., Chen, J., Song, P., Wang, C., ",
-						name: "Xu, X.",
-						info2: ", Li, T. (2026). Fine-tuned large language models for early identification of autism spectrum disorder: a multicenter study in China. Child and Adolescent Psychiatry and Mental Health.",
+						name: "Xu, X.,",
+						info2: "Li, T. (2026). Fine-tuned large language models for early identification of autism spectrum disorder: a multicenter study in China. Child and Adolescent Psychiatry and Mental Health.",
 						aname: "DOI: 10.1186/s13034-026-01184-4",
 						site: "https://doi.org/10.1186/s13034-026-01184-4"
 					},{
@@ -159,8 +159,8 @@ var paper = new Vue({
 						site: "https://doi.org/10.1186/s12889-026-29918-1"
 					},{
 						info1:"Ding, Z., Zhang, Z., Dou, Y., Jia, Y., An, Y., Tang, X., Kanegane, H., ",
-						name: "Xu, X.",
-						info2: ", Zhao, X., Yang, X. (2026). Differential efficacy and safety of ruxolitinib in primary versus secondary hemophagocytic lymphohistiocytosis: a systematic review and meta-analysis. Annals of Hematology.",
+						name: "Xu, X.,",
+						info2: "Zhao, X., Yang, X. (2026). Differential efficacy and safety of ruxolitinib in primary versus secondary hemophagocytic lymphohistiocytosis: a systematic review and meta-analysis. Annals of Hematology.",
 						aname: "DOI: 10.1007/s00277-026-07274-9",
 						site: "https://doi.org/10.1007/s00277-026-07274-9"
 					},{
@@ -365,4 +365,24 @@ var paper = new Vue({
 			}
 		]
 	}
+})
+
+var isShowList = false
+
+$(document).ready(function(){
+	$(".navBt").click(function(){
+		if(isShowList){
+			$(".navList").css('display','none')
+			isShowList = false
+		}else{
+			$(".navList").css('display','block')
+			isShowList = true
+		}
+	})
+	$(".navLi").click(function(){
+		var id = "#"+$(this).attr('id')+"C"
+		var top = $(id).offset().top
+		$("html,body").animate({scrollTop:top}, 200);
+		$(".content").animate({scrollTop:top}, 200);
+	})
 })
