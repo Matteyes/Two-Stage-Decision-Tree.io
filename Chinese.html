@@ -28,8 +28,8 @@
     <div class="hero">
       <div class="bio">
         <h1>{{name}} <small>Ximing Xu</small></h1>
-        <p class="role">重庆医科大学副教授</p>
-        <p v-for="position in positions.slice(1)">{{position.pos}}</p>
+        <p class="role">Statistics &amp; AI for Pediatrics</p>
+        <p v-for="position in positions">{{position.pos}}</p>
         <a class="email" :href="'mailto:'+email">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>{{email}}
         </a>

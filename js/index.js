@@ -369,6 +369,10 @@ var paper = new Vue({
 						name:'Xu, X.',
 						info2:' and Sankoff, D. (2008). Tests for gene clusters satisfying the generalized adjacency criterion. Lecture Notes in Computer Science, 5167, 152-160. (This paper was chosen as the first best full paper of the 3rd Brazilian Symposium on Bioinformatics)'
 					},{
+						info1:'',
+						name:'徐铣明',
+						info2:'，刘恩梅 (2024). 多中心儿童感染性疾病病原监测网络建设的思考与建议. 中国临床医生杂志，7：762-764.'
+					},{
 						info1:'王言覃 , 张拔群 , 李秋 , ',
 						name:'徐铣明',
 						info2:' (2023). 真实世界研究在儿科人群中的应用现状与挑战. 中华儿科杂志, 61(04): 377-380.'
